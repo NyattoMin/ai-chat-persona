@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Giao diện sáng cố định (không đổi theo chế độ tối của hệ điều hành). */
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: #0f172a;
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Con trỏ: Tailwind v4 không còn tự đặt cursor: pointer cho nút, nên khai báo lại ở đây. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  select,
+  input[type="checkbox"],
+  label:has(> input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Hộp thoại: nền mờ dần, hộp nổi lên nhẹ; đóng thì làm ngược lại (xem Modal.tsx). */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes modal-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes modal-pop-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+@keyframes modal-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes modal-sheet-out {
+  from { transform: none; }
+  to { transform: translateY(100%); }
+}
+
+.modal-overlay {
+  animation: modal-fade-in 180ms ease-out both;
+}
+.modal-overlay[data-closing="true"] {
+  animation: modal-fade-out 150ms ease-in both;
+}
+.modal-panel {
+  animation: modal-pop-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.modal-overlay[data-closing="true"] .modal-panel {
+  animation: modal-pop-out 150ms ease-in both;
+}
+
+/* Điện thoại: hộp thoại là tấm trượt từ dưới lên. */
+@media (max-width: 639px) {
+  .modal-panel {
+    animation: modal-sheet-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .modal-overlay[data-closing="true"] .modal-panel {
+    animation: modal-sheet-out 180ms ease-in both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-overlay,
+  .modal-overlay[data-closing="true"],
+  .modal-panel,
+  .modal-overlay[data-closing="true"] .modal-panel {
+    animation: none;
+  }
+}

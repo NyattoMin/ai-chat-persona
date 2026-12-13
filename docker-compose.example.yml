@@ -1,0 +1,51 @@
+# Sao chép thành docker-compose.yml:   cp docker-compose.example.yml docker-compose.yml
+# (Windows PowerShell: Copy-Item docker-compose.example.yml docker-compose.yml)
+# Giá trị riêng của máy bạn (đường dẫn, khóa API) đặt trong file .env, không sửa trực tiếp ở đây.
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ai-persona-backend
+    ports:
+      # Chỉ mở cho chính máy bạn: API chưa có xác thực, đừng mở ra mạng LAN/Internet
+      - '127.0.0.1:8000:8000'
+    env_file:
+      - .env
+    environment:
+      # Ollama chạy trên máy host. Nếu báo connection refused: đặt OLLAMA_HOST=0.0.0.0 cho Ollama.
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - OPENVOICE_ROOT=/openvoice
+      - PYTHONPATH=/openvoice
+      - TORCH_NUM_THREADS=4
+      - OMP_NUM_THREADS=4
+      - MKL_NUM_THREADS=4
+      # Cache model nằm trong volume để không tải lại khi rebuild
+      - HF_HOME=/models/hf
+      - NLTK_DATA=/models/nltk
+      - TORCH_HOME=/models/torch
+    volumes:
+      - ./backend:/app
+      # Bắt buộc đặt OPENVOICE_PATH trong .env (thư mục OpenVoice đã clone, có checkpoints_v2)
+      - ${OPENVOICE_PATH:?Hãy đặt OPENVOICE_PATH trong file .env}:/openvoice
+      - models_cache:/models
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Nhúng vào bundle lúc build: đổi giá trị này thì phải build lại frontend
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    container_name: ai-persona-frontend
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  models_cache:

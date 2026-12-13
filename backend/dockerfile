@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    HF_HOME=/models/hf NLTK_DATA=/models/nltk TORCH_HOME=/models/torch
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg git build-essential cmake pkg-config libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+RUN pip install --no-deps git+https://github.com/myshell-ai/MeloTTS.git \
+ && python -m unidic download
+
+COPY app ./app
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

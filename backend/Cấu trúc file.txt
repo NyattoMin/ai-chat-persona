@@ -1,0 +1,25 @@
+backend/app/
+├── main.py                 # tạo app, CORS, lifespan, gắn router
+├── core/
+│   ├── config.py           # đọc biến môi trường
+│   └── database.py         # engine SQLite, Base, get_db
+├── models/                 # bảng trong DB (SQLAlchemy)
+│   ├── __init__.py         # import mọi model để create_all thấy bảng
+│   ├── character.py
+│   └── message.py          # mới
+├── schemas/                # hình dạng request/response (Pydantic)
+│   ├── common.py           # kiểu thời gian UTC dùng chung
+│   ├── character.py
+│   ├── message.py          # mới
+│   └── chat.py
+├── routers/                # chỉ nhận request, gọi service, trả kết quả
+│   ├── health.py
+│   ├── characters.py
+│   ├── messages.py         # mới
+│   └── chat.py
+└── services/               # logic nghiệp vụ, không biết gì về HTTP
+    ├── ollama.py
+    ├── persona.py          # dựng system prompt
+    ├── history.py          # mới: lưu/tải tin nhắn
+    ├── voices.py
+    └── storage.py

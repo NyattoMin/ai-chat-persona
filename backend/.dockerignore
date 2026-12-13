@@ -1,0 +1,14 @@
+# Không đưa dữ liệu người dùng và bí mật vào build context / image
+data/
+.env
+.env.*
+.git
+.gitignore
+
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+*.md

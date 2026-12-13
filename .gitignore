@@ -1,0 +1,62 @@
+# ===== Bí mật và cấu hình cá nhân =====
+.env
+.env.*
+!.env.example
+# Bản docker-compose của riêng bạn (tạo từ docker-compose.example.yml)
+docker-compose.yml
+docker-compose.override.yml
+
+# ===== Dữ liệu người dùng: lịch sử chat, giọng mẫu, audio, database =====
+backend/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# ===== Model và checkpoint (rất nặng, GitHub giới hạn 100MB/file) =====
+checkpoints/
+checkpoints_v2/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+
+# ===== Âm thanh sinh ra / giọng mẫu =====
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ===== Node / Next.js =====
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+yarn-debug.log*
+
+# ===== Editor và hệ điều hành =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# ===== Thiết kế =====
+PROJECT_SPECIFICATION.md

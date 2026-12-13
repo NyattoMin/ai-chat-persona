@@ -1,0 +1,9 @@
+# Thống nhất xuống dòng LF để Dockerfile/script không hỏng khi clone trên Windows
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
